@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body cz-shortcut-listen="true" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <header className={"flex justify-between px-10 mb-4 bg-gray-200 py-4"}>
+        <Link href={"/"} className={`text-blue-800  font-semibold text-[20px]`}>Test Next.js</Link>
+        <div className={"flex gap-2"}>
+          <Link href={"/about"} className={"text-blue-500 hover:text-blue-700 font-semibold text-[18px] "}>Link About </Link>
+          <Link href={"/products"} className={"text-blue-500 hover:text-blue-700 font-semibold text-[18px] "}>Link Products </Link>
+        </div>
+      </header>
         {children}
       </body>
     </html>
